@@ -1,4 +1,5 @@
 from book import Book
+from users import User
 
 class Library:
 	def __init__(self):
@@ -8,6 +9,10 @@ class Library:
 
 	def add_book(self, book):
 		self.books.append(book)
+		return True
+
+	def add_user(self, user):
+		self.users.append(user)
 		return True
 
 	def lend_book(self, book, user):
@@ -20,6 +25,7 @@ class Library:
 			else:
 				self.borrowed_books[user.name] = [book]
 
+			user.lend_book(book)
 			return {"ok": True, "message": "Book successfully loaned"}
 
 		return {"ok": False, "message": "All copies have been loaned"}
@@ -33,6 +39,8 @@ class Library:
 				del(self.borrowed_books[user.name])
 			else:
 				self.borrowed_books[user.name].remove(book)
+
+			user.return_book(book)
 
 			return {"ok": True, "message": "Book successfully returned"}
 
